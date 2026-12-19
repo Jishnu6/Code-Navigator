@@ -4,7 +4,7 @@
 
 ---
 
-## For Everyone (Non-Technical Overview)
+## Overview
 
 ### What Problem Does It Solve?
 Understanding an unfamiliar software project usually takes hours of digging through dozens or hundreds of files. **Code Navigator** acts like a **smart librarian for code**: give it a link, ask a question in normal English, and it finds the right parts of the project and explains them clearly.
@@ -25,7 +25,7 @@ Understanding an unfamiliar software project usually takes hours of digging thro
 
 ---
 
-## For Engineers & Interviewers (Technical Deep Dive)
+## Technical Deep Dive
 
 ### Architecture
 
