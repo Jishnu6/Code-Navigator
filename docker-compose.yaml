@@ -1,0 +1,32 @@
+services:
+  backend:
+    env_file:
+      - ./Backend/.env
+    build:
+      context: ./Backend
+    container_name: code-navigator-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - INDEX_STATE_DB_PATH=/app/data/index_state.db
+      - ALLOWED_ORIGINS=http://localhost,http://localhost:5173,http://localhost:3000
+      - CLONE_TIMEOUT_SECONDS=120
+    volumes:
+      - ./Backend/data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: always
+
+  frontend:
+    build: ./Frontend
+    container_name: code-navigator-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: always

@@ -1,0 +1,40 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+Backend/.env
+Frontend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+Backend/venv/
+Backend/.venv/
+
+# Runtime SQLite state & generated benchmark outputs
+Backend/data/
+*.db
+*.db-shm
+*.db-wal
+Backend/benchmark/latest_report.json
+Backend/benchmark/report.json
+Backend/benchmark/report.md
+
+# Node / Frontend
+node_modules/
+Frontend/node_modules/
+Frontend/dist/
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

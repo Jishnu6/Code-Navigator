@@ -1,0 +1,212 @@
+[
+  {
+    "id": "Q01",
+    "category": "indexer",
+    "query": "Where is the SQLite database opened with WAL mode, foreign keys, and busy timeout pragmas?",
+    "expected_files": ["Backend/Indexer/db_runtime.py"],
+    "expected_symbols": ["open_runtime_sqlite"]
+  },
+  {
+    "id": "Q02",
+    "category": "indexer",
+    "query": "How does resolve_db_path prevent database paths from escaping the base directory?",
+    "expected_files": ["Backend/Indexer/db_runtime.py"],
+    "expected_symbols": ["resolve_db_path"]
+  },
+  {
+    "id": "Q03",
+    "category": "indexer",
+    "query": "Where is the SCHEMA_SQL definition creating files and ast_chunks tables with ON DELETE CASCADE?",
+    "expected_files": ["Backend/Indexer/db_runtime.py"],
+    "expected_symbols": ["module_top_level"]
+  },
+  {
+    "id": "Q04",
+    "category": "indexer",
+    "query": "How are deterministic Pinecone vector IDs generated using SHA-256 without depending on line shifts?",
+    "expected_files": ["Backend/Indexer/ast_chunker.py"],
+    "expected_symbols": ["make_vector_id"]
+  },
+  {
+    "id": "Q05",
+    "category": "indexer",
+    "query": "Where are C and C++ pointer and function declarator names extracted from tree-sitter AST nodes?",
+    "expected_files": ["Backend/Indexer/ast_chunker.py"],
+    "expected_symbols": ["_extract_c_declarator_name"]
+  },
+  {
+    "id": "Q06",
+    "category": "indexer",
+    "query": "How does the AST chunker split oversized code spans while preserving line overlap?",
+    "expected_files": ["Backend/Indexer/ast_chunker.py"],
+    "expected_symbols": ["TreeSitterASTChunker._split_oversized_span"]
+  },
+  {
+    "id": "Q07",
+    "category": "indexer",
+    "query": "Where are Tree-sitter language grammars lazily cached in a parser cache?",
+    "expected_files": ["Backend/Indexer/ast_chunker.py"],
+    "expected_symbols": ["_ParserCache"]
+  },
+  {
+    "id": "Q08",
+    "category": "indexer",
+    "query": "How are contiguous leading comments attached to extracted AST symbols?",
+    "expected_files": ["Backend/Indexer/ast_chunker.py"],
+    "expected_symbols": ["_leading_comment_start_line"]
+  },
+  {
+    "id": "Q09",
+    "category": "indexer",
+    "query": "How are eligible repository files walked while skipping ignored directories and lockfiles?",
+    "expected_files": ["Backend/Indexer/ast_chunker.py"],
+    "expected_symbols": ["collect_repo_files", "is_eligible_file"]
+  },
+  {
+    "id": "Q10",
+    "category": "indexer",
+    "query": "Where does IncrementalASTIndexer compare SHA-256 file hashes to skip unchanged files and delete removed files?",
+    "expected_files": ["Backend/Indexer/incremental_indexer.py"],
+    "expected_symbols": ["IncrementalASTIndexer.sync_directory"]
+  },
+  {
+    "id": "Q11",
+    "category": "indexer",
+    "query": "How does PineconeVectorStoreAdapter convert ASTChunks into LlamaIndex TextNodes and batch upsert embeddings?",
+    "expected_files": ["Backend/Indexer/incremental_indexer.py"],
+    "expected_symbols": ["PineconeVectorStoreAdapter.upsert"]
+  },
+  {
+    "id": "Q12",
+    "category": "indexer",
+    "query": "Where are indexed file and chunk counts grouped by symbol type queried from SQLite?",
+    "expected_files": ["Backend/Indexer/incremental_indexer.py"],
+    "expected_symbols": ["get_repo_index_stats"]
+  },
+  {
+    "id": "Q13",
+    "category": "indexer",
+    "query": "How does InMemoryVectorStoreAdapter rank chunks using cosine similarity search?",
+    "expected_files": ["Backend/Indexer/incremental_indexer.py"],
+    "expected_symbols": ["InMemoryVectorStoreAdapter.search"]
+  },
+  {
+    "id": "Q14",
+    "category": "indexer",
+    "query": "How does delete_repo_state remove all tracked files and cascade delete chunks for a repo?",
+    "expected_files": ["Backend/Indexer/incremental_indexer.py"],
+    "expected_symbols": ["delete_repo_state"]
+  },
+  {
+    "id": "Q15",
+    "category": "api",
+    "query": "Which FastAPI endpoint lists all indexed Pinecone project namespaces safely without crashing when empty?",
+    "expected_files": ["Backend/main.py"],
+    "expected_symbols": ["list_projects"]
+  },
+  {
+    "id": "Q16",
+    "category": "api",
+    "query": "Where is the POST /api/ingest endpoint that clones a GitHub repo and runs incremental AST sync?",
+    "expected_files": ["Backend/main.py"],
+    "expected_symbols": ["ingest_repo"]
+  },
+  {
+    "id": "Q17",
+    "category": "api",
+    "query": "Which API endpoint deletes a project namespace from both Pinecone and SQLite state?",
+    "expected_files": ["Backend/main.py"],
+    "expected_symbols": ["delete_project"]
+  },
+  {
+    "id": "Q18",
+    "category": "api",
+    "query": "How does the POST /api/reindex endpoint re-sync an existing repository from GitHub?",
+    "expected_files": ["Backend/main.py"],
+    "expected_symbols": ["reindex_repo"]
+  },
+  {
+    "id": "Q19",
+    "category": "api",
+    "query": "Where does FastAPI handle conversational codebase queries with CondensePlusContextChatEngine and source citations?",
+    "expected_files": ["Backend/main.py"],
+    "expected_symbols": ["query_codebase"]
+  },
+  {
+    "id": "Q20",
+    "category": "api",
+    "query": "How does the streaming SSE endpoint emit answer tokens, sources, and the DONE marker?",
+    "expected_files": ["Backend/main.py"],
+    "expected_symbols": ["query_codebase_stream"]
+  },
+  {
+    "id": "Q21",
+    "category": "api",
+    "query": "Where is the GET /api/projects/{namespace}/stats endpoint exposing SQLite index statistics?",
+    "expected_files": ["Backend/main.py"],
+    "expected_symbols": ["project_index_stats"]
+  },
+  {
+    "id": "Q22",
+    "category": "cli",
+    "query": "Where is the standalone CLI function ingest_github_repo that uses owner_repo namespace formatting?",
+    "expected_files": ["Backend/ingestion.py"],
+    "expected_symbols": ["ingest_github_repo"]
+  },
+  {
+    "id": "Q23",
+    "category": "cli",
+    "query": "Where is the CLI query engine configured with Groq LLM and PineconeVectorStore?",
+    "expected_files": ["Backend/query.py"],
+    "expected_symbols": ["get_query_engine"]
+  },
+  {
+    "id": "Q24",
+    "category": "streamlit",
+    "query": "How does the Streamlit app initialize the Pinecone serverless index with dimension 384 and cosine metric?",
+    "expected_files": ["Backend/app.py"],
+    "expected_symbols": ["init_pinecone"]
+  },
+  {
+    "id": "Q25",
+    "category": "streamlit",
+    "query": "Where is the local HuggingFace embedding model BAAI/bge-small-en-v1.5 cached with st.cache_resource?",
+    "expected_files": ["Backend/app.py"],
+    "expected_symbols": ["load_embedding_model"]
+  },
+  {
+    "id": "Q26",
+    "category": "frontend",
+    "query": "How does the React frontend fetch the list of indexed projects from the FastAPI backend?",
+    "expected_files": ["Frontend/src/App.jsx"],
+    "expected_symbols": ["App.fetchProjects"]
+  },
+  {
+    "id": "Q27",
+    "category": "frontend",
+    "query": "Where does the frontend submit a GitHub repository URL to POST /api/ingest?",
+    "expected_files": ["Frontend/src/App.jsx"],
+    "expected_symbols": ["App.handleIngest"]
+  },
+  {
+    "id": "Q28",
+    "category": "frontend",
+    "query": "How does the UI confirm and send a re-index request for the selected repository?",
+    "expected_files": ["Frontend/src/App.jsx"],
+    "expected_symbols": ["App.handleReindex"]
+  },
+  {
+    "id": "Q29",
+    "category": "frontend",
+    "query": "Where is the frontend function that sends user prompts and history to POST /api/query and appends sources?",
+    "expected_files": ["Frontend/src/App.jsx"],
+    "expected_symbols": ["App.submitPrompt"]
+  },
+  {
+    "id": "Q30",
+    "category": "config",
+    "query": "How does docker-compose wire the backend and frontend containers, ports, and environment variables?",
+    "expected_files": ["docker-compose.yaml"],
+    "expected_symbols": []
+  }
+]

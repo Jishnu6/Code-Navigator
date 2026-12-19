@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend:
+    name: Backend Tests & 30-Query Benchmark Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Tree-sitter indexing dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install \
+            tree-sitter \
+            tree-sitter-python \
+            tree-sitter-javascript \
+            tree-sitter-typescript \
+            tree-sitter-c \
+            tree-sitter-cpp \
+            tree-sitter-go \
+            tree-sitter-rust \
+            tree-sitter-java
+
+      - name: Syntax check backend modules
+        run: |
+          python -m py_compile \
+            Backend/main.py \
+            Backend/ingestion.py \
+            Backend/Indexer/*.py \
+            Backend/benchmark/*.py \
+            Backend/tests/*.py
+
+      - name: Run unit and integration tests
+        run: python -m unittest discover -s Backend/tests -v
+
+      - name: Run 30-query retrieval benchmark gate
+        working-directory: Backend
+        run: |
+          python -m benchmark.runner \
+            --backend lexical \
+            --fail-under-hit5 0.90 \
+            --fail-under-mrr 0.80 \
+            --markdown-output benchmark/ci_summary.md
+          cat benchmark/ci_summary.md >> "$GITHUB_STEP_SUMMARY"
+
+  frontend:
+    name: Frontend Production Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: Frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: Frontend
+        run: npm ci
+
+      - name: Build production bundle
+        working-directory: Frontend
+        run: npm run build
